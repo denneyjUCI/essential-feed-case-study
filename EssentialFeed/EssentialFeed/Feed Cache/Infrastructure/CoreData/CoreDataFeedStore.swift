@@ -25,7 +25,11 @@ public final class CoreDataFeedStore {
         case background
     }
 
-    public init(storeURL: URL, contextQueue: ContextQueue) throws {
+    public var contextQueue: ContextQueue {
+        context == container.viewContext ? .main : .background
+    }
+
+    public init(storeURL: URL, contextQueue: ContextQueue = .background) throws {
         guard let model = CoreDataFeedStore.model else {
             throw StoreError.modelNotFound
         }
